@@ -13,7 +13,7 @@ A Java-based tool to optimize transit routes by considering time, fare, and capa
 - Prints estimated time, average fare, and assigned passengers for each OD pair.
 
 ---
-  ```bash
+  ```
   ## Example Input
   Enter number of Segments (S), Routes (R), and OD pairs (P):
   3 2 1
