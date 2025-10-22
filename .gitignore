@@ -1,0 +1,20 @@
+```gitignore
+# Compiled class files
+*.class
+
+# Eclipse & VS Code specific
+.vscode/
+.project
+.settings/
+*.classpath
+
+# Logs and temporary files
+*.log
+*.tmp
+*.out
+
+# Build folders
+bin/
+build/
+
+
