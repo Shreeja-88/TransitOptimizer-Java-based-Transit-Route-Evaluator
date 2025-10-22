@@ -1,70 +1,64 @@
-# 🚍 TransitOptimizer
+# Transit Optimizer
 
-A lightweight **Java-based route evaluation tool** that selects optimal transit routes for given origin–destination (OD) passenger requests using a heuristic combining travel time, fare, and segment capacity.
+A Java-based tool to optimize transit routes by considering time, fare, and capacity constraints. It computes capacity-aware shortest paths for origin-destination (OD) pairs using a graph-based Dijkstra algorithm.
 
----
-
-## 🔧 Features
-- Parses segments, routes, and OD passenger data from input.
-- Evaluates all feasible routes connecting the OD pair.
-- Scores each route by:
-  - total travel time
-  - total fare
-  - route capacity penalty
-- Assigns passengers conservatively based on available capacity.
-- Prints chosen route with estimated time, fare, and passengers assigned.
+## Features
+- Build a transit network from segments and routes.
+- Compute optimal paths for multiple OD pairs.
+- Dynamic capacity-aware cost calculation combining:
+  - Travel time
+  - Fare (weighted)
+  - Capacity penalties for full segments
+- Greedy flow assignment of passengers respecting segment capacities.
+- Prints estimated time, average fare, and assigned passengers for each OD pair.
 
 ---
+  ```bash
+  ## Example Input
+  Enter number of Segments (S), Routes (R), and OD pairs (P):
+  3 2 1
 
-## 🧩 Example Input (`sample_input.txt`)
-6 2 2
-S1 A B 10 50 1.5
-S2 B C 12 30 1.0
-S3 C D 8 40 0.8
-S4 A C 20 60 2.0
-S5 C E 15 35 1.2
-S6 E D 10 40 1.0
-R1 3 S1 S2 S3
-R2 4 S4 S5 S6 S3
-A D 40
-A E 20
+  Enter details for 3 segments:
+  (Format: segmentId from to time capacity fare)
+  A O1 O2 10 100 5.0
+  B O2 O3 15 50 3.0
+  C O1 O3 30 200 10.0
 
+  Enter details for 2 routes:
+  (Format: routeId numOfSegments segmentId1 segmentId2 ...)
+  Route1 2 A B
+  Route2 1 C
 
+  Enter 1 Origin-Destination pairs:
+  (Format: origin destination passengers)
+  01 03 50
+
+  ## Example Output
+  Chosen route: A B
+  Estimated time: 25 minutes
+  Average fare: 8.0
+  Assigned passengers: 50
+  ```
 ---
 
-## ▶️ Run Instructions
+## How It Works
+1. Build a directed graph using input segments as edges.
+2. Apply a modified Dijkstra algorithm:
+   - Edge cost = travel time + (fare × weight) + capacity penalty
+3. Greedily assign passengers along the chosen path.
+4. Update remaining capacities dynamically to avoid overbooking.
 
-### 1️⃣ Compile
+## Improvements & Future Work
+- Implement min-cost max-flow for global OD optimization.
+- Add transfer penalties at nodes.
+- Integrate real-time data via APIs.
+- Support multi-modal transit (e.g., walking, buses, trains).
+- Add JUnit tests and input validation.
+- Consider `BigDecimal` for precise fare calculation.
+- Build a web API using Spring Boot for visualization.
+
+## How to Run
+1. Clone the repository.
+2. Compile the Java file:
 ```bash
-javac -d out src/TransitOptimizer.java
-
-2️⃣ Run with input file
-java -cp out TransitOptimizer < sample_input.txt
-
-📊 Sample Output
-OD A->D: Route=R1 Time=30min Fare=3.3 Assigned=36/40
-OD A->E: Route=R2 Time=45min Fare=4.2 Assigned=31/20
-
-🧠 How it works
-
-Reads all segments (network edges) and routes (list of segments).
-
-For each OD pair:
-
-Finds routes that connect the OD contiguously.
-
-Calculates total time, fare, and average capacity.
-
-Scores and picks the best route.
-
-Applies a conservative 90% capacity rule to assign passengers.
-
-🚀 Future Improvements
-
-Upgrade heuristic → min-cost or multi-commodity flow model.
-
-Add transfer penalties and dynamic pricing.
-
-Integrate with real-time traffic or ridership data.
-
-Build a REST API + frontend visualizer.
+javac TransitOptimizer.java
